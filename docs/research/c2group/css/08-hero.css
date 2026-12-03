@@ -1,0 +1,44 @@
+/* C2 design – 08-hero. Extracted verbatim from claude-design/c2-website/pages/*.html (lines 310-352). Load order matters: keep the numeric prefix order. */
+.stage{position:relative;z-index:2;margin:0 auto 196px;width:110px;height:110px;cursor:pointer}
+.fly{position:absolute;left:50%;top:50%;width:340px;height:340px;margin:-170px 0 0 -170px;perspective:1800px;transform:scale(0.3235);transform-origin:50% 50%;will-change:transform,opacity}
+.scroll3d{position:relative;width:100%;height:100%;transform-style:preserve-3d}
+@keyframes scroll3d{from{transform:rotateY(0deg) rotateX(0deg) scale(1)}to{transform:rotateY(-120deg) rotateX(14deg) scale(0.8)}}
+.obj{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(8deg);transition:transform 1.4s cubic-bezier(.22,1,.36,1)}
+.obj{animation:autospin 12s linear infinite}
+@keyframes autospin{from{transform:rotateY(0deg) rotateX(8deg)}to{transform:rotateY(360deg) rotateX(8deg)}}
+.layer{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;display:block}
+.stage-shadow{position:absolute;left:18%;right:18%;bottom:-58px;height:62px;border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,70,110,0.28) 0%,rgba(0,70,110,0) 70%);filter:blur(9px)}
+.co-grid{max-width:1280px;margin:0 auto;box-sizing:border-box;padding:0 32px;display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:center}
+.co-left{min-width:0}
+.co-left .marquee{width:75%;margin:4px auto 0}
+.co-left h2{text-align:center !important;margin-left:auto !important;margin-right:auto !important}
+.co-dock{display:none}
+@media(max-width:900px){.co-grid{grid-template-columns:1fr}.co-dock{display:none}.co-left h2{text-align:center !important}}
+@media(prefers-reduced-motion:reduce){.obj{transition:none;animation:none}.scroll3d{animation:none}}
+.hbg{position:absolute;inset:0;z-index:0;overflow:hidden;border-radius:40px;pointer-events:none;background:linear-gradient(180deg,rgba(22,28,36,0.66) 0%,rgba(22,28,36,0.54) 45%,rgba(22,28,36,0.66) 100%),url('https://c2group.co.za/wp-content/uploads/2026/11/hero-bg.jpg') center/cover no-repeat,#262E39}
+.rings{position:absolute;width:1700px;height:1700px;right:-640px;bottom:-900px;transform:rotate(-30deg);animation:drift 38s ease-in-out infinite alternate}
+@keyframes drift{from{transform:rotate(-30deg) translate(0,0)}to{transform:rotate(-24deg) translate(-40px,30px)}}
+.ring{position:absolute;inset:0;margin:auto;border-radius:50%;background:linear-gradient(215deg,#5D6C80 0%,#2C3642 26%,#1A2029 58%,#12171D 100%);box-shadow:inset -2px 2px 0 rgba(225,235,248,0.26),inset -14px 16px 26px rgba(160,180,205,0.10),-18px 22px 40px rgba(0,0,0,0.55);transform-origin:50% 50%;animation:ripple 10s ease-in-out infinite;animation-delay:calc(var(--i) * -0.55s)}
+@keyframes ripple{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+.hshade{position:absolute;inset:0;background:radial-gradient(60% 55% at 50% 42%,rgba(20,26,34,0.42) 0%,rgba(16,21,28,0) 70%),linear-gradient(180deg,rgba(16,21,28,0.35) 0%,rgba(16,21,28,0) 30%)}
+@media(prefers-reduced-motion:reduce){.rings,.ring{animation:none}}
+.rings{display:none}
+.minis{display:none}
+.mini{position:absolute;perspective:420px;will-change:transform}
+.mini-f{width:100%;height:100%;transform-style:preserve-3d;animation:mfloat ease-in-out infinite}
+@keyframes mfloat{0%,100%{transform:translate(0,0)}25%{transform:translate(var(--ax),var(--ay))}50%{transform:translate(var(--bx),var(--by))}75%{transform:translate(var(--cx),var(--cy))}}
+.mini-o{position:relative;width:100%;height:100%;transform-style:preserve-3d;animation:mspin linear infinite}
+@keyframes mspin{from{transform:rotateY(0deg) rotateX(12deg)}to{transform:rotateY(360deg) rotateX(12deg)}}
+@media(prefers-reduced-motion:reduce){.mini-f,.mini-o{animation:none}}
+.net{display:none !important}
+.net{position:absolute;left:0;top:0;width:100%;height:100%;z-index:0;pointer-events:none;clip-path:inset(0 round 0 0 40px 40px)}
+.nl{fill:none;stroke:#B4C0D2;stroke-opacity:.11;stroke-width:1}
+.nd{fill:#B8C3D4;fill-opacity:.17}
+.nd.bl{fill-opacity:.1}
+.rise{opacity:0;transform:translateY(24px);animation:rise .8s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+.vline{position:absolute;left:0;top:0;bottom:0;width:1px;background:rgba(255,255,255,0.3);transform-origin:top;transform:scaleY(0);animation:vline .6s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes vline{to{transform:scaleY(1)}}
+.copy{animation:copy-out linear both;animation-timeline:scroll(root);animation-range:0 520px}
+@keyframes copy-out{from{opacity:1;transform:translateY(0)}to{opacity:.35;transform:translateY(-36px)}}
+@media(prefers-reduced-motion:reduce){.rise{animation:none;opacity:1;transform:none}.vline{animation:none;transform:none}.copy{animation:none}}

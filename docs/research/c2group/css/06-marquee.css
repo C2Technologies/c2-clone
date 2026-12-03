@@ -1,0 +1,21 @@
+/* C2 design – 06-marquee. Extracted verbatim from claude-design/c2-website/pages/*.html (lines 271-290). Load order matters: keep the numeric prefix order. */
+.marquee{width:75%;margin:-24px auto 0;padding-top:48px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.track{display:flex;width:max-content;animation:marquee-left 45s linear infinite}
+.track.rev{animation-name:marquee-right}
+.set{display:flex;flex:none;gap:96px;padding-right:96px}
+.slot{position:relative;flex:none;height:44px;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;border-radius:8px;outline:none}
+.slot img{transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.slot:hover img,.slot:focus-visible img{transform:scale(1.07)}
+.slot:focus-visible{box-shadow:0 0 0 2px #F5F5F5,0 0 0 4px #009FE3}
+.slot::before,.slot::after{opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1);position:absolute;left:50%;z-index:5}
+.slot::after{content:"Click to visit site";bottom:calc(100% + 6px);transform:translate(-50%,6px);background:#15171A;color:#FFFFFF;font:600 12px/1 'Plus Jakarta Sans',system-ui,sans-serif;padding:9px 12px;border-radius:8px;white-space:nowrap;box-shadow:0 8px 20px rgba(10,20,30,0.22)}
+.slot::before{content:"";bottom:calc(100% + 2px);width:8px;height:8px;background:#15171A;transform:translate(-50%,6px) rotate(45deg)}
+.slot:hover::after,.slot:focus-visible::after{opacity:1;transform:translate(-50%,0)}
+.slot:hover::before,.slot:focus-visible::before{opacity:1;transform:translate(-50%,0) rotate(45deg)}
+@media(hover:none){.slot::before,.slot::after{display:none}}
+@media(prefers-reduced-motion:reduce){.slot img,.slot::before,.slot::after{transition:none}}
+.slot img{height:28px;width:auto;max-width:none;display:block}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes marquee-left{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes marquee-right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}

@@ -1,0 +1,44 @@
+/* C2 design – 12-locations. Extracted verbatim from claude-design/c2-website/pages/*.html (lines 425-467). Load order matters: keep the numeric prefix order. */
+.loc{position:relative;width:98%;max-width:1160px;margin:0 auto}
+.loc-bg{position:absolute;inset:0;border-radius:40px;overflow:hidden;background:linear-gradient(180deg,rgba(22,28,36,0.66) 0%,rgba(22,28,36,0.54) 45%,rgba(22,28,36,0.66) 100%),url('https://c2group.co.za/wp-content/uploads/2026/11/hero-bg.jpg') center/cover no-repeat,#262E39}
+.loc-globe{position:absolute;z-index:1;top:calc(1% + 64px);height:115%;aspect-ratio:765/932;right:7%}
+.loc-gimg{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 16px 22px rgba(12,20,44,0.28))}
+.loc-globe::after{content:"";position:absolute;left:8%;right:8%;bottom:-0.5%;height:3.2%;border-radius:50%;background:radial-gradient(ellipse at center,rgba(12,20,44,0.38) 0%,rgba(12,20,44,0) 70%);filter:blur(6px);z-index:-1}
+.loc-map{position:relative;aspect-ratio:2.6;width:100%}
+@media(min-width:901px){.loc-bg{bottom:52px}.loc-map{margin-bottom:-52px}}
+.loc-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.loc-pin{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;padding:0;border:0;background:transparent;border-radius:50%;cursor:pointer;z-index:2}
+.loc-ring{position:absolute;inset:10px;border-radius:50%;border:2px solid rgba(255,255,255,0.9);animation:locpulse 2.4s ease-out infinite}
+.loc-pin.on .loc-ring{border-color:#40B9EB;background:rgba(64,185,235,0.28);animation-duration:1.8s}
+@keyframes locpulse{0%{transform:scale(0.55);opacity:0.95}100%{transform:scale(1.7);opacity:0}}
+.loc-tip{position:absolute;left:50%;bottom:calc(100% - 4px);transform:translate(-50%,6px);padding:7px 11px;border-radius:8px;background:#15171A;color:#FFFFFF;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .25s cubic-bezier(.22,1,.36,1)}
+.loc-pin:hover .loc-tip,.loc-pin:focus-visible .loc-tip{opacity:1;transform:translate(-50%,0)}
+.loc-pin:focus-visible{outline:2px solid #FFFFFF;outline-offset:2px}
+.loc-card{position:absolute;left:32px;top:50%;transform:translateY(-50%);width:min(360px,34%);box-sizing:border-box;padding:28px 28px 30px;border-radius:28px;background:#FFFFFF;border:1px solid #FFFFFF;box-shadow:0 24px 60px rgba(14,24,40,0.28),0 2px 8px rgba(14,24,40,0.08);-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%);z-index:3}
+@media(min-width:901px){.loc-card{top:calc(50% - 26px)}}
+.loc-eye{margin:0 0 10px;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:#6B6F73}
+.loc-h{margin:0 0 18px;font-size:26px;line-height:1.15;font-weight:800;letter-spacing:-0.01em;color:#15171A}
+.loc-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.loc-tab{min-height:36px;padding:0 16px;border:0;border-radius:999px;background:rgba(255,255,255,0.65);color:#15171A;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;transition:background .25s ease,color .25s ease}
+.loc-tab:hover{background:rgba(255,255,255,0.95)}
+.loc-tab.on{background:#15171A;color:#FFFFFF}
+.loc-tab:focus-visible{outline:2px solid #009FE3;outline-offset:2px}
+.loc-ds{display:grid}
+.loc-d{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(10px);transition:opacity .4s ease,transform .5s cubic-bezier(.22,1,.36,1),visibility 0s linear .4s}
+.loc-d.on{opacity:1;visibility:visible;transform:none;transition-delay:.1s,.1s,0s}
+.loc-d h3{margin:0 0 8px;font-size:19px;font-weight:800;color:#2B2C2D}
+.loc-d p{margin:0;font-size:15px;line-height:1.6;color:#4A4D50}
+.loc-d p+p{margin-top:2px}
+.loc-sub{display:flex;gap:18px;margin:0 0 10px}
+.loc-st{padding:4px 0;border:0;border-bottom:2px solid transparent;background:none;color:#6B6F73;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:color .25s,border-color .25s}
+.loc-st:hover{color:#15171A}
+.loc-st.on{color:#15171A;border-bottom-color:#009FE3}
+.loc-st:focus-visible{outline:2px solid #009FE3;outline-offset:3px;border-radius:4px}
+.loc-bs{display:grid}
+.loc-b{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .3s ease,transform .4s cubic-bezier(.22,1,.36,1),visibility 0s linear .3s}
+.loc-b.on{opacity:1;visibility:visible;transform:none;transition-delay:.05s,.05s,0s}
+.loc-d a{color:#0A82BE;text-decoration:none;font-weight:600}
+.loc-d a:hover{text-decoration:underline}
+@media(min-width:901px){.loc-card{background:rgba(255,255,255,0.15);border-color:rgba(255,255,255,0.04);box-shadow:0 6px 24px rgba(0,0,0,0.18);-webkit-backdrop-filter:blur(20px) saturate(140%);backdrop-filter:blur(20px) saturate(140%)}.loc-eye{color:rgba(255,255,255,0.8)}.loc-h,.loc-d h3{color:#FFFFFF}.loc-d p{color:rgba(255,255,255,0.94)}.loc-d a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}.loc-tab{background:rgba(255,255,255,0.22);color:#FFFFFF}.loc-tab:hover{background:rgba(255,255,255,0.34)}.loc-tab.on{background:#009FE3;color:#FFFFFF}.loc-tab:focus-visible{outline-color:#FFFFFF}.loc-st{color:rgba(255,255,255,0.65)}.loc-st:hover,.loc-st.on{color:#FFFFFF}.loc-st:focus-visible{outline-color:#FFFFFF}}
+@media(max-width:900px){.loc{background:#EEF1F6;border-radius:32px;overflow:hidden}.loc-bg{display:none}.loc-map{background:linear-gradient(180deg,rgba(22,28,36,0.66) 0%,rgba(22,28,36,0.54) 45%,rgba(22,28,36,0.66) 100%),url('https://c2group.co.za/wp-content/uploads/2026/11/hero-bg.jpg') center/cover no-repeat,#262E39}.loc-globe{top:4%;height:92%;right:auto;left:50%;transform:translateX(-50%)}.loc-card{position:static;transform:none;width:auto;margin:0 16px 16px;background:#FFFFFF;box-shadow:0 8px 24px rgba(20,30,50,0.1)}}
+@media(prefers-reduced-motion:reduce){.loc-ring{animation:none;opacity:.8}.loc-d,.loc-tip{transition:none}}
